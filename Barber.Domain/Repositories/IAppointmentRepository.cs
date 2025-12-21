@@ -9,5 +9,7 @@ namespace Barber.Domain.Repositories
 {
     public interface IAppointmentRepository : IBaseRepository<Appointment>
     {
+
+        Task<bool> IsTimeSlotBookedAsync(int employeeId, DateTime startTime, DateTime endTime, int? excludeAppointmentId = null);
     }
 }

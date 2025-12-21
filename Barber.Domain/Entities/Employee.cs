@@ -15,29 +15,34 @@ namespace Barber.Domain.Entities
 
         public string FullName { get; set; }
 
-        public string WorkScheduleJson { get; set; }
+        public string Title { get; set; }
+
+        public string Bio { get; set; }
+
+        public string PhotoUrl { get; set; }
 
         public bool IsBookable { get; set; }
 
+        public string WorkScheduleJson { get; set; }
+
+
+
+
         //IEntity
-        public DateTime? CreatedAt { get; set; }
+        public DateTime CreatedAt { get; set; }
         public DateTime? UpdatedAt { get; set; }
         public DateTime? DeletedAt { get; set; }
         public Status? Status { get; set; }
 
 
 
-        //Related Foreign Key
+        //Related Foreign Key ve Navigation Property
         public int AppUserId { get; set; }
-
-        //Navigation Properties
-        public ICollection<Appointment> Appointments { get; set; }
-
         public AppUser AppUser { get; set; }
 
+        public ICollection<Appointment> Appointments { get; set; }
 
-
-
+        public ICollection<Service> Services { get; set; }
 
     }
 }
