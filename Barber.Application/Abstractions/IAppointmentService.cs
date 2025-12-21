@@ -9,9 +9,11 @@ namespace Barber.Application.Abstractions
 {
     public interface IAppointmentService
     {
-        public Task<int> CreateAppointmentAsync(AppointmentCreateDto dto);
-
-        public Task<bool> DeleteAppointmentAsync(int id);
+        public Task<IEnumerable<AppointmentListDto>> GetAllAsync();
+        public Task<AppointmentListDto> GetByIdAsync(int id);
+        public Task<int> CreateAsync(AppointmentCreateDto dto);
+        public Task<bool> UpdateAsync(AppointmentUpdateDto dto);
+        public Task<bool> RemoveAsync(int id);
 
     }
 }

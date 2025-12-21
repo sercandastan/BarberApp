@@ -1,5 +1,5 @@
 ﻿using Barber.Application.DTOs.ServiceDto;
-using Barber.Domain.Entities;
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,10 +10,11 @@ namespace Barber.Application.Abstractions
 {
     public interface IServiceService
     {
-        public Task<int> CreateServiceAsync(ServiceCreateDto dto);
-
-        public Task<bool> DeleteServiceAsync(int id);
-
-        public Task<IEnumerable<Service>> GetServicesAsync();
+        public Task<IEnumerable<ServiceListResponseDto>> GetAllAsync();
+        public Task<ServiceListResponseDto> GetByIdAsync(int id);
+        public Task<int> CreateAsync(ServiceCreateDto dto);
+        public Task<bool> UpdateAsync(ServiceUpdateDto dto);
+        public Task<bool> RemoveAsync(int id);                
+           
     }
 }

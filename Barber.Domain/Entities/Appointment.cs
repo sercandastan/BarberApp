@@ -12,27 +12,31 @@ namespace Barber.Domain.Entities
     {
         public int Id { get; set; }
 
+
         public DateTime StartTime { get; set; }
         public DateTime EndTime { get; set; }
 
+        //Appointment Status
+
+        public AppointmentStatus AppointmentStatus { get; set; }
+
+
         //IEntity
-        public DateTime? CreatedAt { get; set; }
+        public DateTime CreatedAt { get; set; }
         public DateTime? UpdatedAt { get; set; }
         public DateTime? DeletedAt { get; set; }
         public Status? Status { get; set; }
 
 
-        //Related Foreign Keys
+        //Related Foreign Keys - Navigation Properties
         public int CustomerId { get; set; }
-        public int EmployeeId { get; set; }
-        public int ServiceId { get; set; }
-
-        //Navigation Properties
-
         public AppUser Customer { get; set; }
 
+
+        public int EmployeeId { get; set; }
         public Employee Employee { get; set; }
 
+        public int ServiceId { get; set; }
         public Service Service { get; set; }
 
     }

@@ -1,6 +1,7 @@
 ﻿using Barber.Domain.Abstractions;
 using Barber.Domain.Enums;
 using Barber.Domain.Repositories;
+using Barber.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -8,7 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Barber.Infrastructure.Repositories
+namespace Barber.Infrastructure.Repositories.Concretes
 {
     public class BaseRepository<TEntity> : IBaseRepository<TEntity> where TEntity : class, IEntity
     {
@@ -25,7 +26,7 @@ namespace Barber.Infrastructure.Repositories
         public async Task<int> AddAsync(TEntity entity)
         {
             entity.CreatedAt = DateTime.Now;
-            entity.Status = Domain.Enums.Status.Active;
+            entity.Status = Status.Active;
             var result = await _table.AddAsync(entity);
             await _context.SaveChangesAsync();
             return (int)result
@@ -36,16 +37,20 @@ namespace Barber.Infrastructure.Repositories
         public async Task<bool> DeleteAsync(int id)
         {
             var entity = await _table.FindAsync(id);
-            
+            if (entity == null)
+            {
+                return false;
+            }
+
             entity.DeletedAt = DateTime.Now;
-            entity.Status = Domain.Enums.Status.Deleted;
+            entity.Status = Status.Deleted;
             _table.Update(entity);
             return await _context.SaveChangesAsync() > 0; 
         }
 
         public async Task<IEnumerable<TEntity>> GetAllAsync()
         {
-            return await _table.Where(x => x.Status != Domain.Enums.Status.Deleted).ToListAsync();
+            return await _table.Where(x => x.Status != Status.Deleted).ToListAsync();
 
         }
 

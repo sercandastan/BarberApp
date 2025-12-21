@@ -12,8 +12,8 @@ namespace Barber.Application.DTOs.ServiceDto
 
         public decimal Price { get; set; }
 
-        public TimeSpan Duration { get; set; }
+        public int Duration { get; set; } // Dakika cinsinden (Örn: 30)
 
-        public bool IsActive { get; set; }
+        public bool IsActive { get; set; } = true; //Yeni eklenen hizmet varsayılan aktif olsun
     }
 }
